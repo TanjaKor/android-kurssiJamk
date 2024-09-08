@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Task Manager</string>
+    <string name="complete">All tasks completed</string>
+    <string name="nice">Nice work!</string>
+</resources>
