@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Art Space</string>
+    <string name="eye_title">Watercolored Eye</string>
+    <string name="eye_artist">Nika Akin (2019)</string>
+    <string name="child_title">The Child of Mandalorian</string>
+    <string name="child_artist">Etsy artist (2023)</string>
+    <string name="dadalorian_title">Dadalorian</string>
+    <string name="dadalorian_artist">Etsy artist (2023)</string>
+    <string name="party_title">Party background</string>
+    <string name="androidparty_artist">Some androidian (2024)</string>
+</resources>
