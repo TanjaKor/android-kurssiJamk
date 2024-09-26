@@ -1,7 +1,7 @@
 ---
-name: 'Practice: Classes and Collections'
-about: 'Issue for Practice: Classes and Collections'
-title: 'Practice: Classes and Collections: Android Basics in Compose  '
+name: 'Material theming issue template'
+about: 'Issue template for Material Theming with Jetpack Compose codelab'
+title: 'Material Theming with Jetpack Compose'
 labels: ''
 assignees: ''
 
