@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">MyCompanyApp</string>
+    <string name="avatar_desc">avatar picture for user</string>
+</resources>
