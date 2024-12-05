@@ -68,7 +68,6 @@ class MainActivity : ComponentActivity() {
             MyCompanyAppTheme {
                 Scaffold(
                     modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    // Initialize the list of messages here, not globally
                     HomePage(modifier = Modifier.padding(innerPadding))
                 }
             }
@@ -87,7 +86,7 @@ fun CenterAlignedTopAppBar(drawerState: DrawerState, coroutineScope: CoroutineSc
             )
         },
         navigationIcon = {
-            IconButton(onClick = { // Toggle the drawer when the hamburger icon is clicked
+            IconButton(onClick = {
                 coroutineScope.launch {
                     if (drawerState.isClosed) drawerState.open()
                     else drawerState.close()
@@ -131,9 +130,10 @@ fun HomePage(modifier: Modifier) {
         }
     ) {
         // Main content
-        Column( // Apply the passed modifier here
+        Column(
             horizontalAlignment = Alignment.CenterHorizontally) {
-            CenterAlignedTopAppBar(drawerState = drawerState, coroutineScope = coroutineScope)
+            CenterAlignedTopAppBar(drawerState = drawerState, coroutineScope = coroutineScope
+            )
             Column(
                 modifier.padding(top = 50.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -152,13 +152,11 @@ fun HomePage(modifier: Modifier) {
 
 @Composable
 fun UserCard(user: String) {
-    // on below line we are creating and initializing
+
 // variable for simple date format.
     val sdf = SimpleDateFormat("dd.MM.yyyy @ HH:mm")
 
-// on below line we are creating a variable for
-// current date and time and calling a simple
-// date format in it.
+// calling a simple date format
     val time = sdf.format(Date())
 
     Card(colors = CardDefaults.cardColors(
@@ -193,12 +191,11 @@ fun Meetings() {
 @Composable
 fun MeetingInfo() {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = { /* Handle menu navigation */ }) {
-            Icon(
-                imageVector = Icons.Filled.DateRange,
-                contentDescription = "Edit Icon"
-            )
-        }
+        //FIKSAA TÄMÄ, ikoni liian lähellä tekstiä! 
+        Icon(
+            imageVector = Icons.Filled.DateRange,
+            contentDescription = "Edit Icon"
+        )
         Column {
             Text(text = "Lääkäri")
             Text(text = "8.12.2024 22:00")
