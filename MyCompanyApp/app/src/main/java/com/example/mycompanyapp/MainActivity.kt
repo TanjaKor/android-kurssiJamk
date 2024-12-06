@@ -179,17 +179,15 @@ fun AppLayout(user: String, modifier: Modifier) {
 
 @Composable
 fun HomeScreen(user: String){
-    Column(
+    LazyColumn(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.fillMaxSize()) {
-            //CenterAlignedTopAppBar(drawerState = drawerState, coroutineScope = coroutineScope
-            //)
-
+            item {
                 UserCard(user = "Tanja")
                 Spacer(modifier = Modifier.height(20.dp))
                 Meetings()
                 Spacer(modifier = Modifier.height(20.dp))
-                Todos()
+                Todos() }
             }
         }
 
@@ -234,11 +232,12 @@ fun UserCard(user: String) {
     }
 }
 
-//miksi tämä ei toimi lazy columinina mutta todos toimii???
+//Nämä voisi miettiä kääriskö boxiin tms, jotta pysyisivät samalla screenillä koko ajan...
+//ja boxin sisään lazycolumn??
 @Composable
 fun Meetings() {
-    LazyColumn {
-        item {
+    Column {
+
             Text(
                 text = "Meetings",
                 style = TextStyle(fontSize = 20.sp),
@@ -254,9 +253,7 @@ fun Meetings() {
             MeetingInfo()
             MeetingInfo()
         }
-
     }
-}
 
 @Composable
 fun MeetingInfo() {
@@ -274,8 +271,8 @@ fun MeetingInfo() {
 
 @Composable
 fun Todos() {
-    LazyColumn {
-        item {
+    Column {
+
             Text(
                 text = "Todos",
                 style = TextStyle(fontSize = 20.sp),
@@ -292,7 +289,7 @@ fun Todos() {
         }
 
     }
-}
+
 
 @Composable
 fun TodoInfo() {
