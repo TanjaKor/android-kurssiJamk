@@ -4,7 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -55,6 +57,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.mycompanyapp.ui.theme.MyCompanyAppTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -68,7 +73,7 @@ class MainActivity : ComponentActivity() {
             MyCompanyAppTheme {
                 Scaffold(
                     modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    HomePage(modifier = Modifier.padding(innerPadding))
+                    AppLayout(user = "Tanja", modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -107,37 +112,79 @@ fun CenterAlignedTopAppBar(drawerState: DrawerState, coroutineScope: CoroutineSc
 }
 
 @Composable
-fun HomePage(modifier: Modifier) {
-    // Drawer state to control the opening and closing of the drawer
+fun AppLayout(user: String, modifier: Modifier) {
+    val navController = rememberNavController() // NavController for navigation
     val drawerState = rememberDrawerState(DrawerValue.Closed)
-    val coroutineScope = rememberCoroutineScope() // Coroutine scope for drawer actions
+    val coroutineScope = rememberCoroutineScope()
 
-    // Main drawer
+    // ModalNavigationDrawer to hold the drawer
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {
+            // Drawer content with navigation options
             ModalDrawerSheet {
-                Text("Drawer title", modifier = Modifier.padding(16.dp))
-                HorizontalDivider()
-                NavigationDrawerItem(
-                    label = { Text(text = "Drawer Item 1") },
-                    selected = false,
-                    onClick = { /* Handle navigation */ }
-                )
-
-                // Add more items as needed
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(16.dp),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Image(
+                            painter = painterResource(id = R.drawable.avatar),
+                            contentDescription = stringResource(id = R.string.avatar_desc)
+                        )
+                        Text(user, style = TextStyle(fontSize = 20.sp))
+                        Text("tamako@firma.fi")
+                        Spacer(modifier = Modifier.height(20.dp))
+                        // Navigation items in the drawer
+                        NavigationDrawerItem(
+                            label = { Text(text = "Home") },
+                            selected = false,
+                            onClick = {
+                                navController.navigate("home") // Navigate to home screen
+                                coroutineScope.launch { drawerState.close() } // Close the drawer
+                            }
+                        )
+                        NavigationDrawerItem(
+                            label = { Text(text = "News") },
+                            selected = false,
+                            onClick = {
+                                navController.navigate("news") // Navigate to news screen
+                                coroutineScope.launch { drawerState.close() } // Close the drawer
+                            }
+                        )
+                    }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("Firma App")
+                        Text("Version 1.1.1.")
+                    }
+                }
             }
         }
     ) {
-        // Main content
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally) {
-            CenterAlignedTopAppBar(drawerState = drawerState, coroutineScope = coroutineScope
-            )
-            Column(
-                modifier.padding(top = 50.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
+        // Main content area
+        Column(modifier = modifier.fillMaxSize()) {
+            // TopAppBar with drawer button
+            CenterAlignedTopAppBar(drawerState = drawerState, coroutineScope = coroutineScope)
+            // Navigation host to display different screens
+            NavHost(navController = navController, startDestination = "home") {
+                composable("home") { HomeScreen(user) }
+                composable("news") { NewsScreen() }
+                //lisätään muita sitten jos kerkee
+            }
+        }
+    }
+}
+
+
+@Composable
+fun HomeScreen(user: String){
+    Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.fillMaxSize()) {
+            //CenterAlignedTopAppBar(drawerState = drawerState, coroutineScope = coroutineScope
+            //)
+
                 UserCard(user = "Tanja")
                 Spacer(modifier = Modifier.height(20.dp))
                 Meetings()
@@ -145,19 +192,33 @@ fun HomePage(modifier: Modifier) {
                 Todos()
             }
         }
+
+@Composable
+fun NewsScreen() {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "News",
+            style = TextStyle(fontSize = 24.sp),
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+        )
     }
-
 }
-
 
 @Composable
 fun UserCard(user: String) {
-
+//nämä siirretään login sivulle, samoin user haetaan sieltä
 // variable for simple date format.
     val sdf = SimpleDateFormat("dd.MM.yyyy @ HH:mm")
 
 // calling a simple date format
-    val time = sdf.format(Date())
+    val formatTime = sdf.format(Date())
+    val time = formatTime
 
     Card(colors = CardDefaults.cardColors(
         containerColor = Color.LightGray,
@@ -168,11 +229,12 @@ fun UserCard(user: String) {
                 contentDescription = stringResource(id = R.string.avatar_desc)
             )
             Text(text = user, style = TextStyle(fontSize = 20.sp))
-            Text(text = "You logged in $time",)
+            Text(text = "You logged in $time")
         }
     }
 }
 
+//miksi tämä ei toimi lazy columinina mutta todos toimii???
 @Composable
 fun Meetings() {
     LazyColumn {
@@ -183,6 +245,14 @@ fun Meetings() {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth())
             MeetingInfo()
+            MeetingInfo()
+            MeetingInfo()
+            MeetingInfo()
+            MeetingInfo()
+            MeetingInfo()
+            MeetingInfo()
+            MeetingInfo()
+            MeetingInfo()
         }
 
     }
@@ -191,8 +261,7 @@ fun Meetings() {
 @Composable
 fun MeetingInfo() {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        //FIKSAA TÄMÄ, ikoni liian lähellä tekstiä! 
-        Icon(
+        Icon(modifier = Modifier.padding(12.dp),
             imageVector = Icons.Filled.DateRange,
             contentDescription = "Edit Icon"
         )
@@ -213,6 +282,13 @@ fun Todos() {
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth())
             TodoInfo()
+            TodoInfo()
+            TodoInfo()
+            TodoInfo()
+            TodoInfo()
+            TodoInfo()
+            TodoInfo()
+
         }
 
     }
@@ -235,5 +311,5 @@ fun TodoInfo() {
 @Preview
 @Composable
 fun UserCardPreview() {
-    HomePage(modifier = Modifier)
+    AppLayout(user = "Tanja", modifier = Modifier)
 }
