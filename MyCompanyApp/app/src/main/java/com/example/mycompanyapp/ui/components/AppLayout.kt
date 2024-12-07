@@ -14,6 +14,7 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,17 +23,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.mycompanyapp.ui.screens.NewsScreen
 import com.example.mycompanyapp.R
+import com.example.mycompanyapp.navigation.DrawerScreen
+import com.example.mycompanyapp.navigation.NavigationViewModel
 import com.example.mycompanyapp.ui.screens.HomeScreen
+import com.example.mycompanyapp.ui.screens.NewsViewModel
 import kotlinx.coroutines.launch
 
 
 @Composable
 fun AppLayout(user: String, modifier: Modifier) {
+    val newsViewModel: NewsViewModel = viewModel()
+    val navigationViewModel: NavigationViewModel = viewModel()
     val navController = rememberNavController() // NavController for navigation
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
@@ -59,16 +66,18 @@ fun AppLayout(user: String, modifier: Modifier) {
                         // Navigation items in the drawer
                         NavigationDrawerItem(
                             label = { Text(text = "Home") },
-                            selected = false,
+                            selected = navigationViewModel.selectedScreen.value == DrawerScreen.Home,
                             onClick = {
+                                navigationViewModel.changeScreen(DrawerScreen.Home)
                                 navController.navigate("home") // Navigate to home screen
                                 coroutineScope.launch { drawerState.close() } // Close the drawer
                             }
                         )
                         NavigationDrawerItem(
                             label = { Text(text = "News") },
-                            selected = false,
+                            selected = navigationViewModel.selectedScreen.value == DrawerScreen.News,
                             onClick = {
+                                navigationViewModel.changeScreen(DrawerScreen.News)
                                 navController.navigate("news") // Navigate to news screen
                                 coroutineScope.launch { drawerState.close() } // Close the drawer
                             }
@@ -88,8 +97,9 @@ fun AppLayout(user: String, modifier: Modifier) {
             CenterAlignedTopAppBar(drawerState = drawerState, coroutineScope = coroutineScope)
             // Navigation host to display different screens
             NavHost(navController = navController, startDestination = "home") {
+
                 composable("home") { HomeScreen(user) }
-                composable("news") { NewsScreen() }
+                composable("news") { NewsScreen(newsUiState = newsViewModel.newsUiState) }
                 //lisätään muita sitten jos kerkee
             }
         }
