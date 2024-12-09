@@ -1,5 +1,6 @@
 package com.example.mycompanyapp.ui.screens
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.mycompanyapp.R
 import com.example.mycompanyapp.model.NewsData
+import com.example.mycompanyapp.ui.components.NewsItem
 
 @Composable
 fun NewsScreen(
@@ -61,31 +64,8 @@ fun ResultScreen(news: List<NewsData>, modifier: Modifier = Modifier) {
         )
     LazyColumn(modifier = modifier.fillMaxSize()) {
         items(news) { item ->
-            val tagsString = item.tags.joinToString(", ")
-            Column(modifier = Modifier.padding(16.dp).fillMaxWidth()) {
-                Text(
-                    text = "Tags: $tagsString",
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .align(Alignment.CenterHorizontally),
-                    textAlign = TextAlign.Center,
-                    style = TextStyle(fontSize = 14.sp, color = Color.Gray),
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = item.title,
-                    modifier = Modifier
-                        .padding(bottom = 16.dp)
-                        .align(Alignment.CenterHorizontally),
-                    textAlign = TextAlign.Center,
-                    style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold))
-                Text(
-                    text = item.body,
-                    modifier = Modifier.padding(start = 10.dp, bottom=10.dp),
-                    overflow = TextOverflow.Ellipsis)
-                HorizontalDivider(thickness = 1.dp)
-            }
+            NewsItem(newsData = item)
+            HorizontalDivider(thickness = 1.dp)
         }
     }
 }

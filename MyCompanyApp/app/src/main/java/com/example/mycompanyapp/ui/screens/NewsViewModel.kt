@@ -18,8 +18,8 @@ import java.io.IOException
  */
 sealed interface NewsUiState {
     data class Success(val news: List<NewsData>) : NewsUiState
-    object Error : NewsUiState
     object Loading : NewsUiState
+    object Error : NewsUiState
 }
 
 class NewsViewModel : ViewModel() {
@@ -31,17 +31,19 @@ class NewsViewModel : ViewModel() {
         getNewsData()
     }
 
-    fun getNewsData() {
+    private fun getNewsData() {
         viewModelScope.launch {
             newsUiState = NewsUiState.Loading
             try {
                 val response = NewsApi.retrofitService.getNews()
                 Log.d("NewsViewModel", "Response: $response")
-                newsUiState = NewsUiState.Success(response.posts)
+                newsUiState = NewsUiState.Success(response)
             } catch (e: IOException) {
-                NewsUiState.Error
+                Log.e("NewsViewModel", "Network error", e)
+                newsUiState = NewsUiState.Error
             } catch (e: HttpException) {
-                NewsUiState.Error
+                Log.e("NewsViewModel", "HTTP error", e)
+                newsUiState = NewsUiState.Error
             }
         }
     }

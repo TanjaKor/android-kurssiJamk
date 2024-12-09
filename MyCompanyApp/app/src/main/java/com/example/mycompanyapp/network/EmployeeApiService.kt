@@ -1,7 +1,6 @@
 package com.example.mycompanyapp.network
 
 import com.example.mycompanyapp.model.Employee
-import com.example.mycompanyapp.model.NewsResponse
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
