@@ -33,12 +33,15 @@ import com.example.mycompanyapp.navigation.DrawerScreen
 import com.example.mycompanyapp.navigation.NavigationViewModel
 import com.example.mycompanyapp.ui.screens.HomeScreen
 import com.example.mycompanyapp.ui.screens.NewsViewModel
+import com.example.mycompanyapp.ui.screens.EmployeesScreen
+import com.example.mycompanyapp.ui.screens.EmployeesViewModel
 import kotlinx.coroutines.launch
 
 
 @Composable
 fun AppLayout(user: String, modifier: Modifier) {
     val newsViewModel: NewsViewModel = viewModel()
+    val employeesViewModel: EmployeesViewModel = viewModel()
     val navigationViewModel: NavigationViewModel = viewModel()
     val navController = rememberNavController() // NavController for navigation
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -82,6 +85,15 @@ fun AppLayout(user: String, modifier: Modifier) {
                                 coroutineScope.launch { drawerState.close() } // Close the drawer
                             }
                         )
+                        NavigationDrawerItem(
+                            label = { Text(text = "Employees") },
+                            selected = navigationViewModel.selectedScreen.value == DrawerScreen.Employees,
+                            onClick = {
+                                navigationViewModel.changeScreen(DrawerScreen.Employees)
+                                navController.navigate("employees") // Navigate to home screen
+                                coroutineScope.launch { drawerState.close() } // Close the drawer
+                            }
+                        )
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("Firma App")
@@ -100,6 +112,7 @@ fun AppLayout(user: String, modifier: Modifier) {
 
                 composable("home") { HomeScreen(user) }
                 composable("news") { NewsScreen(newsUiState = newsViewModel.newsUiState) }
+                composable("employees") { EmployeesScreen(employeesUiState = employeesViewModel.employeesUiState) }
                 //lisätään muita sitten jos kerkee
             }
         }
