@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mycompanyapp.model.NewsData
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
@@ -18,30 +19,32 @@ import java.io.IOException
  */
 sealed interface NewsUiState {
     data class Success(val news: List<NewsData>) : NewsUiState
-    object Error : NewsUiState
     object Loading : NewsUiState
+    object Error : NewsUiState
 }
 
 class NewsViewModel : ViewModel() {
     /** The mutable State that stores the status of the most recent request */
-    var newsUiState: NewsUiState by mutableStateOf(NewsUiState.Loading)
+    var newsUiState: NewsUiState = NewsUiState.Loading
         private set
 
     init {
-        getNewsData()
+        fetchNews()
     }
 
-    fun getNewsData() {
+    private fun fetchNews() {
         viewModelScope.launch {
             newsUiState = NewsUiState.Loading
             try {
                 val response = NewsApi.retrofitService.getNews()
-                Log.d("NewsViewModel", "Response: $response")
-                newsUiState = NewsUiState.Success(response.posts)
+                Log.d("NewsViewModel", "Fetched data: ${response.posts}")
+                newsUiState = NewsUiState.Success(response.posts.filter { it.isValid() })
             } catch (e: IOException) {
-                NewsUiState.Error
+                Log.e("NewsViewModel", "Network error", e)
+                newsUiState = NewsUiState.Error
             } catch (e: HttpException) {
-                NewsUiState.Error
+                Log.e("NewsViewModel", "HTTP error", e)
+                newsUiState = NewsUiState.Error
             }
         }
     }

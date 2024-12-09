@@ -12,12 +12,13 @@ interface NewsApiService {
 
 object NewsApi {
     private const val BASE_URL = "https://dummyjson.com/"
+
     private val retrofit = Retrofit.Builder()
         .baseUrl(BASE_URL)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 
-    val retrofitService : NewsApiService by lazy {
+    val retrofitService: NewsApiService by lazy {
         retrofit.create(NewsApiService::class.java)
     }
 }

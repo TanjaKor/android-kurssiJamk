@@ -109,7 +109,6 @@ fun AppLayout(user: String, modifier: Modifier) {
             CenterAlignedTopAppBar(drawerState = drawerState, coroutineScope = coroutineScope)
             // Navigation host to display different screens
             NavHost(navController = navController, startDestination = "home") {
-
                 composable("home") { HomeScreen(user) }
                 composable("news") { NewsScreen(newsUiState = newsViewModel.newsUiState) }
                 composable("employees") { EmployeesScreen(employeesUiState = employeesViewModel.employeesUiState) }
