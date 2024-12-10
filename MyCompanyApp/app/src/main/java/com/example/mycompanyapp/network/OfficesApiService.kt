@@ -1,6 +1,5 @@
 package com.example.mycompanyapp.network
 
-import com.example.mycompanyapp.model.NewsData
 import com.example.mycompanyapp.model.Office
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
