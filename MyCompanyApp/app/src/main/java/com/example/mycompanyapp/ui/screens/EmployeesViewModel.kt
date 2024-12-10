@@ -1,6 +1,7 @@
 package com.example.mycompanyapp.ui.screens
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -22,6 +23,10 @@ class EmployeesViewModel : ViewModel() {
     var employeesUiState: EmployeesUiState by mutableStateOf(EmployeesUiState.Loading)
         private set
 
+    var hideDepartmentNames by mutableStateOf(false)
+    private val allEmployees = mutableListOf<Employee>()
+
+
     init {
         getEmployeesData()
     }
@@ -31,7 +36,7 @@ class EmployeesViewModel : ViewModel() {
             employeesUiState = EmployeesUiState.Loading
             try {
                 val response = EmployeesApi.retrofitService.getEmployees()
-
+                // Set the initial visible employee list
                 employeesUiState = EmployeesUiState.Success(response)
             } catch (e: IOException) {
                 NewsUiState.Error
@@ -41,3 +46,4 @@ class EmployeesViewModel : ViewModel() {
         }
     }
 }
+

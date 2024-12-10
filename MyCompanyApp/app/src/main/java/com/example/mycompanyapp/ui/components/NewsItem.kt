@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.sp
 import com.example.mycompanyapp.model.NewsData
 
 @Composable
-fun NewsItem(newsData: NewsData) {
+fun NewsItem(newsData: NewsData, selectedFont: Float) {
 
     Column(
         modifier = Modifier
@@ -47,6 +47,7 @@ fun NewsItem(newsData: NewsData) {
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = newsData.body,
+            fontSize = selectedFont.sp,
             modifier = Modifier
                 .padding(start = 10.dp, bottom = 10.dp),
             overflow = TextOverflow.Ellipsis

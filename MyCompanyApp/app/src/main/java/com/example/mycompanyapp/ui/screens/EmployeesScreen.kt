@@ -53,6 +53,7 @@ import com.example.mycompanyapp.ui.components.EmployeeItem
 @Composable
 fun EmployeesScreen(
     employeesUiState: EmployeesUiState,
+    viewModel: EmployeesViewModel,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -62,7 +63,9 @@ fun EmployeesScreen(
         when (employeesUiState) {
             is EmployeesUiState.Loading -> LoadingScreen(modifier = modifier.fillMaxSize())
             is EmployeesUiState.Success -> ResultScreen(
-                employeesUiState.employees, modifier = modifier.fillMaxWidth()
+                employees = employeesUiState.employees,
+                viewModel = viewModel,
+                modifier = modifier.fillMaxWidth()
             )
 
             is EmployeesUiState.Error -> ErrorScreen(modifier = modifier.fillMaxSize())
@@ -71,7 +74,7 @@ fun EmployeesScreen(
 }
 
 @Composable
-fun ResultScreen(employees: List<Employee>, modifier: Modifier = Modifier) {
+fun ResultScreen(employees: List<Employee>,viewModel: EmployeesViewModel, modifier: Modifier = Modifier) {
     Text(
         text = "Employees",
         style = TextStyle(fontSize = 24.sp),
@@ -82,7 +85,7 @@ fun ResultScreen(employees: List<Employee>, modifier: Modifier = Modifier) {
     )
     LazyColumn(modifier = modifier.fillMaxSize()) {
         items(employees ) { employee ->
-            EmployeeItem(employee = employee)
+            EmployeeItem(employee = employee, showDepartment = !viewModel.hideDepartmentNames)
             Spacer(modifier = Modifier.height(16.dp))
             HorizontalDivider(thickness = 1.dp)
 

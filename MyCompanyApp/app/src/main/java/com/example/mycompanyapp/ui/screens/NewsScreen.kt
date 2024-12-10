@@ -34,6 +34,7 @@ import com.example.mycompanyapp.ui.components.NewsItem
 @Composable
 fun NewsScreen(
     newsUiState: NewsUiState,
+    viewModel: NewsViewModel,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -43,7 +44,9 @@ fun NewsScreen(
         when (newsUiState) {
             is NewsUiState.Loading -> LoadingScreen(modifier = modifier.fillMaxSize())
             is NewsUiState.Success -> ResultScreen(
-                newsUiState.news, modifier = modifier.fillMaxWidth()
+                news = newsUiState.news,
+                selectedFont = viewModel.selectedFont,
+                modifier = modifier.fillMaxWidth()
             )
 
             is NewsUiState.Error -> ErrorScreen(modifier = modifier.fillMaxSize())
@@ -53,7 +56,7 @@ fun NewsScreen(
 
 
 @Composable
-fun ResultScreen(news: List<NewsData>, modifier: Modifier = Modifier) {
+fun ResultScreen(news: List<NewsData>, selectedFont: Float, modifier: Modifier = Modifier) {
     Text(
             text = "News",
             style = TextStyle(fontSize = 24.sp),
@@ -64,7 +67,7 @@ fun ResultScreen(news: List<NewsData>, modifier: Modifier = Modifier) {
         )
     LazyColumn(modifier = modifier.fillMaxSize()) {
         items(news) { item ->
-            NewsItem(newsData = item)
+            NewsItem(newsData = item, selectedFont = selectedFont)
             HorizontalDivider(thickness = 1.dp)
         }
     }

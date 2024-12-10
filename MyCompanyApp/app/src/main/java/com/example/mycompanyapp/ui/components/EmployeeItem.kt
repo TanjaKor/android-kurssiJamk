@@ -34,7 +34,7 @@ import com.example.mycompanyapp.R
 import com.example.mycompanyapp.model.Employee
 
 @Composable
-fun EmployeeItem(employee: Employee) {
+fun EmployeeItem(employee: Employee, showDepartment: Boolean) {
     val ctx = LocalContext.current
     Column(modifier = Modifier
         .padding(8.dp)
@@ -67,16 +67,20 @@ fun EmployeeItem(employee: Employee) {
                     )
                 }
 
-                // Department text with small vertical space around it
-                Text(
-                    text = employee.department,
-                    style = TextStyle(fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic),
-                )
+                if (showDepartment) {
+                    Text(
+                        text = employee.department,
+                        style = TextStyle(
+                            fontWeight = FontWeight.Bold,
+                            fontStyle = FontStyle.Italic
+                        ),
+                    )
+                }
                 Row {
                     Icon(
                         modifier = Modifier.padding(end=5.dp),
                         imageVector = Icons.Filled.Call,
-                        contentDescription = "Edit Icon"
+                        contentDescription = "Call Icon"
                     )
                     Text(
                         text = employee.phone,
@@ -114,7 +118,7 @@ fun EmployeeItem(employee: Employee) {
                     Icon(
                         modifier = Modifier.padding(end=5.dp),
                         imageVector = Icons.Filled.Email,
-                        contentDescription = "Edit Icon"
+                        contentDescription = "Email Icon"
                     )
                     Text(
                         text = employee.email,

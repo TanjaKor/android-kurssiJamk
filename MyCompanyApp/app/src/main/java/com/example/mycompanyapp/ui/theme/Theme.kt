@@ -2,6 +2,7 @@ package com.example.compose
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -259,35 +260,30 @@ fun MyCompanyAppTheme(
 
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    //dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable() () -> Unit
 ) {
-    val colorScheme = if (darkTheme) darkScheme else lightScheme
+    //val colorScheme = if (darkTheme) darkScheme else lightScheme
 
     // Debugging log: Check the value of the primary color
     println("Applied theme primary color: ${colorScheme.primary}")
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = AppTypography,
-        content = content
-    )
 //    // Debugging log to ensure the theme changes correctly
 //    //println("Applying ${if (darkTheme) "dark" else "light"} theme")
-//  val colorScheme = when {
-//      dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-//          val context = LocalContext.current
-//          if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-//      }
-//
-//      darkTheme -> darkScheme
-//      else -> lightScheme
-//  }
-//
-//  MaterialTheme(
-//    colorScheme = colorScheme,
-//    typography = AppTypography,
-//    content = content
-//  )
+  val colorScheme = when {
+      dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+          val context = LocalContext.current
+          if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+      }
+
+      darkTheme -> darkScheme
+      else -> lightScheme
+  }
+
+  MaterialTheme(
+    colorScheme = colorScheme,
+    typography = AppTypography,
+    content = content
+  )
 }
 

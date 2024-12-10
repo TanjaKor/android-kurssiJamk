@@ -42,16 +42,17 @@ import com.example.mycompanyapp.ui.screens.HomeScreen
 import com.example.mycompanyapp.ui.screens.NewsViewModel
 import com.example.mycompanyapp.ui.screens.EmployeesScreen
 import com.example.mycompanyapp.ui.screens.EmployeesViewModel
-import com.example.mycompanyapp.ui.screens.MainViewModel
 import com.example.mycompanyapp.ui.screens.OfficesScreen
 import com.example.mycompanyapp.ui.screens.OfficesViewModel
 import com.example.mycompanyapp.ui.screens.SettingsScreen
+import com.example.mycompanyapp.ui.screens.SharedViewModel
 import com.example.ui.theme.AppTypography
 import kotlinx.coroutines.launch
 
 
 @Composable
 fun AppLayout(user: String, modifier: Modifier = Modifier) {
+    val sharedViewModel: SharedViewModel = viewModel()
     val newsViewModel: NewsViewModel = viewModel()
     val employeesViewModel: EmployeesViewModel = viewModel()
     val officesViewModel: OfficesViewModel = viewModel()
@@ -151,12 +152,11 @@ fun AppLayout(user: String, modifier: Modifier = Modifier) {
                 // Navigation host to display different screens
                 NavHost(navController = navController, startDestination = "home") {
                     composable("home") { HomeScreen(user) }
-                    composable("news") { NewsScreen(newsUiState = newsViewModel.newsUiState) }
-                    composable("employees") { EmployeesScreen(employeesUiState = employeesViewModel.employeesUiState) }
-                    composable("offices") { OfficesScreen(officesUiState = officesViewModel.officesUiState) }
+                    composable("news") { NewsScreen(newsUiState = newsViewModel.newsUiState, newsViewModel) }
+                    composable("employees") { EmployeesScreen(employeesUiState = employeesViewModel.employeesUiState, employeesViewModel) }
+                    composable("offices") { OfficesScreen(officesUiState = officesViewModel.officesUiState, sharedViewModel = sharedViewModel) }
                     composable("settings") {
-                        val viewModel: MainViewModel = viewModel()
-                        SettingsScreen(user, viewModel)
+                        SettingsScreen(user, employeesViewModel, sharedViewModel, newsViewModel)
                     }
 
                     //lisätään muita sitten jos kerkee

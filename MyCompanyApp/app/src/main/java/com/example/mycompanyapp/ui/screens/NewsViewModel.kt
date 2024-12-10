@@ -27,6 +27,10 @@ class NewsViewModel : ViewModel() {
     var newsUiState: NewsUiState by mutableStateOf(NewsUiState.Loading)
         private set
 
+    // Add a new state for font selection
+    var selectedFont by mutableStateOf(16f)
+        private set
+
     init {
         getNewsData()
     }
@@ -46,5 +50,10 @@ class NewsViewModel : ViewModel() {
                 newsUiState = NewsUiState.Error
             }
         }
+    }
+
+    // Handle changes to font size
+    fun changeFontSize(size: Float) {
+        selectedFont = size
     }
 }
