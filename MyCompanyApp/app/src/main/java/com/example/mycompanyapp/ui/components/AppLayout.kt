@@ -35,6 +35,8 @@ import com.example.mycompanyapp.ui.screens.HomeScreen
 import com.example.mycompanyapp.ui.screens.NewsViewModel
 import com.example.mycompanyapp.ui.screens.EmployeesScreen
 import com.example.mycompanyapp.ui.screens.EmployeesViewModel
+import com.example.mycompanyapp.ui.screens.OfficesScreen
+import com.example.mycompanyapp.ui.screens.OfficesViewModel
 import kotlinx.coroutines.launch
 
 
@@ -42,6 +44,7 @@ import kotlinx.coroutines.launch
 fun AppLayout(user: String, modifier: Modifier) {
     val newsViewModel: NewsViewModel = viewModel()
     val employeesViewModel: EmployeesViewModel = viewModel()
+    val officesViewModel: OfficesViewModel = viewModel()
     val navigationViewModel: NavigationViewModel = viewModel()
     val navController = rememberNavController() // NavController for navigation
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -94,6 +97,15 @@ fun AppLayout(user: String, modifier: Modifier) {
                                 coroutineScope.launch { drawerState.close() } // Close the drawer
                             }
                         )
+                        NavigationDrawerItem(
+                            label = { Text(text = "Offices") },
+                            selected = navigationViewModel.selectedScreen.value == DrawerScreen.Offices,
+                            onClick = {
+                                navigationViewModel.changeScreen(DrawerScreen.Offices)
+                                navController.navigate("offices") // Navigate to home screen
+                                coroutineScope.launch { drawerState.close() } // Close the drawer
+                            }
+                        )
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("Firma App")
@@ -112,7 +124,9 @@ fun AppLayout(user: String, modifier: Modifier) {
                 composable("home") { HomeScreen(user) }
                 composable("news") { NewsScreen(newsUiState = newsViewModel.newsUiState) }
                 composable("employees") { EmployeesScreen(employeesUiState = employeesViewModel.employeesUiState) }
-                //lisätään muita sitten jos kerkee
+                composable("offices") { OfficesScreen(officesUiState = officesViewModel.officesUiState) }
+
+            //lisätään muita sitten jos kerkee
             }
         }
     }

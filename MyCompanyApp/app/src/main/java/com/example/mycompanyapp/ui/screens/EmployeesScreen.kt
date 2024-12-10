@@ -72,7 +72,6 @@ fun EmployeesScreen(
 
 @Composable
 fun ResultScreen(employees: List<Employee>, modifier: Modifier = Modifier) {
-    val ctx = LocalContext.current
     Text(
         text = "Employees",
         style = TextStyle(fontSize = 24.sp),
