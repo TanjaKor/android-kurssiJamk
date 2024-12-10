@@ -32,7 +32,7 @@ class OfficesViewModel : ViewModel() {
             officesUiState = OfficesUiState.Loading
             try {
                 val response = OfficesApi.retrofitService.getOffices()
-                Log.d("OfficesViewModel", "Response: $response")
+
                 officesUiState = OfficesUiState.Success(response)
             } catch (e: IOException) {
                 NewsUiState.Error

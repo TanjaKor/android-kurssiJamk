@@ -14,6 +14,7 @@ import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import androidx.compose.ui.Modifier
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -21,6 +22,7 @@ import kotlinx.coroutines.launch
 fun CenterAlignedTopAppBar(drawerState: DrawerState, coroutineScope: CoroutineScope) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
     TopAppBar(
+        modifier = Modifier,
         title = {
             Text(
                 "Company App",
@@ -40,9 +42,9 @@ fun CenterAlignedTopAppBar(drawerState: DrawerState, coroutineScope: CoroutineSc
             }
         },
         scrollBehavior = scrollBehavior,
-        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            titleContentColor = MaterialTheme.colorScheme.primary,
-        ),
+
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.primary // Force color here
+        )
     )
 }

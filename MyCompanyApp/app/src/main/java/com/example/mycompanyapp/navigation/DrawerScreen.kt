@@ -4,5 +4,6 @@ enum class DrawerScreen(val title: String) {
     Home("Home"),
     News("News"),
     Employees("Employees"),
-    Offices("Offices")
+    Offices("Offices"),
+    Settings("Settings")
 }

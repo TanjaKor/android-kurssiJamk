@@ -36,7 +36,7 @@ class NewsViewModel : ViewModel() {
             newsUiState = NewsUiState.Loading
             try {
                 val response = NewsApi.retrofitService.getNews()
-                Log.d("NewsViewModel", "Response: $response")
+
                 newsUiState = NewsUiState.Success(response)
             } catch (e: IOException) {
                 Log.e("NewsViewModel", "Network error", e)
