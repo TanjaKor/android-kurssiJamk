@@ -1,6 +1,9 @@
 package com.example.mycompanyapp.ui.components
 
 //import com.example.mycompanyapp.LocalTheme
+import android.content.Context
+import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,12 +17,14 @@ import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -29,11 +34,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.mycompanyapp.LoginActivity
 import com.example.mycompanyapp.R
 import com.example.mycompanyapp.navigation.DrawerScreen
 import com.example.mycompanyapp.navigation.NavigationViewModel
 import com.example.mycompanyapp.ui.screens.EmployeesScreen
 import com.example.mycompanyapp.ui.screens.HomeScreen
+import com.example.mycompanyapp.ui.screens.LoginForm
 import com.example.mycompanyapp.ui.screens.NewsScreen
 import com.example.mycompanyapp.ui.screens.OfficesScreen
 import com.example.mycompanyapp.ui.screens.SettingsScreen
@@ -59,6 +66,7 @@ fun AppLayout(
     val navController = rememberNavController()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     // Observe dark mode state using LocalTheme
     //val isDarkMode = LocalTheme.current.isDark
@@ -135,8 +143,23 @@ fun AppLayout(
                                     coroutineScope.launch { drawerState.close() } // Close the drawer
                                 }
                             )
-                        }
+                                                    }
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            // Logout with TextButton
+                            TextButton(
+                                onClick = {
+                                    coroutineScope.launch { drawerState.close() } // Close the drawer
+                                     // Perform logout logic here
+                                    Toast.makeText(context, "You have been logged out.", Toast.LENGTH_SHORT).show()
+
+                                    // Navigate to the login screen
+                                    val intent = Intent(context, LoginActivity::class.java)
+                                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                    context.startActivity(intent)
+                                }
+                            ) {
+                                Text("Logout", fontSize = 20.sp)
+                            }
                             Text("Firma App")
                             Text("Version 1.1.1.")
                         }

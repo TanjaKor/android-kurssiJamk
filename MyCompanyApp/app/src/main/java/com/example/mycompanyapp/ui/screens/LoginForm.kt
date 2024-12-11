@@ -75,11 +75,6 @@ fun LoginForm() {
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(10.dp))
-            LabeledCheckbox(
-                label = "Remember Me",
-                onCheckChanged = { credentials = credentials.copy(remember = !credentials.remember)},
-                isChecked = credentials.remember
-            )
             Button(
                 onClick = { if (!checkCredentials(credentials, context)) credentials = Credentials()},
                 enabled = credentials.isNotEmpty(),
@@ -89,26 +84,6 @@ fun LoginForm() {
                 Text("Login")
             }
         }
-    }
-}
-
-@Composable
-fun LabeledCheckbox(
-    label: String,
-    onCheckChanged: () -> Unit,
-    isChecked: Boolean
-) {
-
-    Row(
-        Modifier
-            .clickable(
-                onClick = onCheckChanged
-            )
-            .padding(4.dp)
-    ) {
-        Checkbox(checked = isChecked, onCheckedChange = null)
-        Spacer(Modifier.size(6.dp))
-        Text(label)
     }
 }
 
