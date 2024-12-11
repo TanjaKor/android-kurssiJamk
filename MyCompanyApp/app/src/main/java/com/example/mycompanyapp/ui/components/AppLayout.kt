@@ -1,9 +1,8 @@
 package com.example.mycompanyapp.ui.components
 
+//import com.example.mycompanyapp.LocalTheme
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,11 +14,9 @@ import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,42 +29,44 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.mycompanyapp.LocalTheme
-
-import com.example.mycompanyapp.ui.screens.NewsScreen
 import com.example.mycompanyapp.R
 import com.example.mycompanyapp.navigation.DrawerScreen
 import com.example.mycompanyapp.navigation.NavigationViewModel
-import com.example.mycompanyapp.ui.screens.HomeScreen
-import com.example.mycompanyapp.ui.screens.NewsViewModel
 import com.example.mycompanyapp.ui.screens.EmployeesScreen
-import com.example.mycompanyapp.ui.screens.EmployeesViewModel
+import com.example.mycompanyapp.ui.screens.HomeScreen
+import com.example.mycompanyapp.ui.screens.NewsScreen
 import com.example.mycompanyapp.ui.screens.OfficesScreen
-import com.example.mycompanyapp.ui.screens.OfficesViewModel
 import com.example.mycompanyapp.ui.screens.SettingsScreen
-import com.example.mycompanyapp.ui.screens.SharedViewModel
+import com.example.mycompanyapp.ui.viewmodels.EmployeesViewModel
+import com.example.mycompanyapp.ui.viewmodels.NewsViewModel
+import com.example.mycompanyapp.ui.viewmodels.OfficesViewModel
+import com.example.mycompanyapp.ui.viewmodels.SharedViewModel
 import com.example.ui.theme.AppTypography
 import kotlinx.coroutines.launch
 
 
 @Composable
-fun AppLayout(user: String, modifier: Modifier = Modifier) {
+fun AppLayout(
+    user: String,
+    loginTime: String,
+    modifier: Modifier = Modifier
+) {
     val sharedViewModel: SharedViewModel = viewModel()
     val newsViewModel: NewsViewModel = viewModel()
     val employeesViewModel: EmployeesViewModel = viewModel()
     val officesViewModel: OfficesViewModel = viewModel()
     val navigationViewModel: NavigationViewModel = viewModel()
-    val navController = rememberNavController() // NavController for navigation
+    val navController = rememberNavController()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val coroutineScope = rememberCoroutineScope()
 
     // Observe dark mode state using LocalTheme
-    val isDarkMode = LocalTheme.current.isDark
+    //val isDarkMode = LocalTheme.current.isDark
 
     // ModalNavigationDrawer to hold the drawer
     MaterialTheme(
-        colorScheme = if (isDarkMode) darkColorScheme() else lightColorScheme(),
-
+        //colorScheme = if (isDarkMode) darkColorScheme() else lightColorScheme(),
+        colorScheme = lightColorScheme(),
         typography = AppTypography)
     {
         ModalNavigationDrawer(
@@ -151,15 +150,31 @@ fun AppLayout(user: String, modifier: Modifier = Modifier) {
                 CenterAlignedTopAppBar(drawerState = drawerState, coroutineScope = coroutineScope)
                 // Navigation host to display different screens
                 NavHost(navController = navController, startDestination = "home") {
-                    composable("home") { HomeScreen(user) }
-                    composable("news") { NewsScreen(newsUiState = newsViewModel.newsUiState, newsViewModel) }
-                    composable("employees") { EmployeesScreen(employeesUiState = employeesViewModel.employeesUiState, employeesViewModel) }
-                    composable("offices") { OfficesScreen(officesUiState = officesViewModel.officesUiState, sharedViewModel = sharedViewModel) }
-                    composable("settings") {
-                        SettingsScreen(user, employeesViewModel, sharedViewModel, newsViewModel)
+                    composable("home") {
+                        HomeScreen(user, loginTime)
                     }
-
-                    //lisätään muita sitten jos kerkee
+                    composable("news") {
+                        NewsScreen(
+                            newsUiState = newsViewModel.newsUiState,
+                            newsViewModel)
+                    }
+                    composable("employees") {
+                        EmployeesScreen(
+                            employeesUiState = employeesViewModel.employeesUiState,
+                            employeesViewModel)
+                    }
+                    composable("offices") {
+                        OfficesScreen(officesUiState = officesViewModel.officesUiState,
+                            sharedViewModel = sharedViewModel)
+                    }
+                    composable("settings") {
+                        SettingsScreen(
+                            user,
+                            loginTime,
+                            employeesViewModel,
+                            sharedViewModel,
+                            newsViewModel)
+                    }
                 }
             }
         }

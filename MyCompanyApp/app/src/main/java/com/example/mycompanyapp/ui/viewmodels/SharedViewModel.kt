@@ -1,13 +1,9 @@
-package com.example.mycompanyapp.ui.screens
+package com.example.mycompanyapp.ui.viewmodels
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
-import android.graphics.Color
 
 class SharedViewModel : ViewModel() {
 

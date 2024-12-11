@@ -16,21 +16,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.mycompanyapp.R
-import java.text.SimpleDateFormat
-import java.util.Date
 
 
 @Composable
-fun UserCard(user: String) {
-//nämä siirretään login sivulle, samoin user haetaan sieltä
-// variable for simple date format.
-    val sdf = SimpleDateFormat("dd.MM.yyyy @ HH:mm")
-
-// calling a simple date format
-    val formatTime = sdf.format(Date())
-    val time = formatTime
-
-    Card(colors = CardDefaults.cardColors(
+fun UserCard(user: String, loginTime: String) {
+        Card(colors = CardDefaults.cardColors(
         containerColor = Color.LightGray,
     ),) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(25.dp)) {
@@ -39,7 +29,7 @@ fun UserCard(user: String) {
                 contentDescription = stringResource(id = R.string.avatar_desc)
             )
             Text(text = user, style = TextStyle(fontSize = 20.sp))
-            Text(text = "You logged in $time")
+            Text(text = "You logged in $loginTime")
         }
     }
 }

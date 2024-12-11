@@ -14,12 +14,12 @@ import com.example.mycompanyapp.ui.components.UserCard
 
 
 @Composable
-fun HomeScreen(user: String){
+fun HomeScreen(user: String, loginTime: String){
     LazyColumn(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxSize()) {
         item {
-            UserCard(user = "Tanja")
+            UserCard(user = user, loginTime = loginTime)
             Spacer(modifier = Modifier.height(20.dp))
             Meetings()
             Spacer(modifier = Modifier.height(20.dp))

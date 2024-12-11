@@ -9,6 +9,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.mycompanyapp.model.Office
+import com.example.mycompanyapp.ui.viewmodels.OfficesUiState
+import com.example.mycompanyapp.ui.viewmodels.SharedViewModel
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
@@ -39,7 +41,7 @@ fun OfficesScreen(
 }
 
 @Composable
-fun ResultScreen(offices: List<Office>, sharedViewModel: SharedViewModel,modifier: Modifier = Modifier) {
+fun ResultScreen(offices: List<Office>, sharedViewModel: SharedViewModel, modifier: Modifier = Modifier) {
     val finland = LatLng(62.376038, 25.676941)
     val cameraPositionState = rememberCameraPositionState {
         position = CameraPosition.fromLatLngZoom(finland, 5f)    }
